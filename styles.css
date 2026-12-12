@@ -1,0 +1,228 @@
+/* Hallmark · v2.0.0 · genre: editorial · shape: Letter (card) · theme: custom (Amorah) · signature: logo + card background hero · stamp */
+/* Critique: hero carries brand + one action; services readable; socials present; no invented data. */
+/* Palette NOTE: could not view source images; tokens are a serene light proposal to retheme. */
+
+:root {
+  /* color tokens (replace with anchor color from your images if desired) */
+  --color-bg: #f4eef7;            /* lavanda claro derivado del Card (#361c3b) */
+  --color-surface: #fffdfb;
+  --color-surface-alt: #ece2f2;
+  --color-ink: #2b2233;
+  --color-ink-soft: #5f5568;
+  --color-accent: #6f4a86;        /* místico / luz — confirmar con tu ancla */
+  --color-accent-ink: #ffffff;
+  --color-line: #e4d9ec;
+  --color-focus: #6f4a86;
+
+  /* texto y acentos sobre el fondo oscuro del Card */
+  --color-on-card: #f8f3fc;
+  --color-on-card-soft: #e2d5ef;
+  --color-gold: #e7c76a;
+  --color-gold-ink: #2b1a0a;
+  --color-card-shade: #180828;
+
+  /* type tokens */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --size-body: 1.0625rem;
+  --size-h1: clamp(1.9rem, 4vw, 2.8rem);
+  --size-h2: clamp(1.4rem, 3vw, 1.9rem);
+  --size-h3: 1.2rem;
+  --leading: 1.6;
+
+  /* spacing tokens */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --radius: 14px;
+  --container: 46rem;
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body { overflow-x: clip; }
+
+body {
+  margin: 0;
+  background-color: var(--color-card-shade);
+  background-image: url("public/fondo-card.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--leading);
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; color: var(--color-ink); }
+h1 { font-size: var(--size-h1); margin: var(--space-2) 0 var(--space-1); }
+h2 { font-size: var(--size-h2); margin: 0 0 var(--space-2); }
+h3 { font-size: var(--size-h3); margin: var(--space-4) 0 var(--space-2); }
+
+a { color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Hero: solo envuelve la tarjeta; el fondo de página sigue detrás */
+.hero {
+  padding: var(--space-5) var(--space-3);
+}
+
+/* Card principal: credencial oscura translúcida con borde dorado */
+.hero-inner {
+  max-width: var(--container);
+  margin-inline: auto;
+  text-align: center;
+  background-color: color-mix(in srgb, var(--color-card-shade) 72%, transparent);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-card-shade) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-card-shade) 82%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  min-width: 0;
+  overflow-wrap: break-word;
+  box-shadow:
+    0 18px 40px color-mix(in srgb, var(--color-card-shade) 55%, transparent),
+    inset 0 0 0 6px color-mix(in srgb, var(--color-card-shade) 60%, transparent),
+    inset 0 0 0 7px color-mix(in srgb, var(--color-gold) 55%, transparent);
+}
+
+/* Texto de la credencial sobre fondo oscuro */
+.hero-inner h1 { color: var(--color-on-card); }
+.hero-inner .tagline { color: var(--color-gold); }
+.hero-inner .intro { color: var(--color-on-card-soft); }
+.hero-inner .icon { color: var(--color-on-card); }
+.hero-inner .icon:hover { color: var(--color-gold); }
+.hero-inner .btn {
+  color: var(--color-on-card);
+  border-color: color-mix(in srgb, var(--color-on-card) 55%, transparent);
+}
+.hero-inner .btn:hover {
+  background: color-mix(in srgb, var(--color-on-card) 14%, transparent);
+}
+.hero-inner .btn.primary {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-gold-ink);
+}
+.hero-inner .btn.primary:hover {
+  background: color-mix(in srgb, var(--color-gold) 85%, white);
+}
+
+.logo { display: block; margin-inline: auto; border-radius: 20%; height: auto; max-width: 100%; }
+
+.tagline { font-family: var(--font-display); color: var(--color-accent); font-size: 1.1rem; margin: 0 0 var(--space-2); }
+.intro { color: var(--color-ink-soft); max-width: 42ch; margin: 0 auto var(--space-3); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin-bottom: var(--space-3); }
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-accent);
+  text-decoration: none;
+  color: var(--color-accent);
+  background: transparent;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.btn.primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn.primary:hover { background: color-mix(in srgb, var(--color-accent) 85%, black); }
+
+/* Socials */
+.socials { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+.icon {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  color: var(--color-ink);
+  padding: var(--space-1);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.icon:hover { color: var(--color-accent); }
+.socials-lg { gap: var(--space-4); margin-top: var(--space-3); }
+.socials-lg .icon {
+  border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
+  padding: var(--space-2) var(--space-3);
+  background: color-mix(in srgb, var(--color-card-shade) 55%, transparent);
+  color: var(--color-on-card);
+}
+.socials-lg .icon:hover { color: var(--color-gold); }
+
+/* Columna de cards separadas sobre el fondo cósmico */
+main {
+  max-width: 52rem;
+  margin: var(--space-4) auto;
+  padding-inline: var(--space-3);
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Cada sección es una card independiente, misma paleta del Card */
+.section {
+  background-color: color-mix(in srgb, var(--color-card-shade) 72%, transparent);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-card-shade) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-card-shade) 82%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  border-top: 3px solid var(--color-gold);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-card-shade) 55%, transparent);
+  color: var(--color-on-card);
+}
+
+.section.alt {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-accent) 28%, transparent) 0%,
+    color-mix(in srgb, var(--color-card-shade) 82%, transparent) 100%
+  );
+}
+
+.section h2, .section h3 { color: var(--color-on-card); }
+.lead { color: var(--color-on-card-soft); }
+
+.services { list-style: none; padding: 0; margin: 0 0 var(--space-3); display: grid; gap: var(--space-2); }
+.services li {
+  background: color-mix(in srgb, var(--color-card-shade) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 28%, transparent);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.services li a { white-space: nowrap; color: var(--color-gold); }
+.services li a:hover { color: color-mix(in srgb, var(--color-gold) 80%, white); }
+
+.steps { margin: var(--space-2) 0; padding-left: 1.2rem; }
+.steps li { margin-bottom: var(--space-2); }
+
+.note { color: var(--color-on-card-soft); font-size: 0.95rem; }
+
+.footer { padding: var(--space-4) var(--space-3) var(--space-5); text-align: center; color: var(--color-on-card-soft); max-width: var(--container); margin-inline: auto; }
+.footer strong { color: var(--color-on-card); }
+.footer .note { color: var(--color-on-card-soft); }
+
+/* Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
