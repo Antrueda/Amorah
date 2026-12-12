@@ -1,0 +1,29 @@
+# Archivos que NUNCA deben subirse como assets públicos.
+
+# Dependencias y artefactos locales
+**/node_modules
+**/dist
+**/.git
+
+# Ruido del sistema
+**/.DS_Store
+**/Thumbs.db
+**/*.log
+
+# Documentación interna del proyecto
+**/*.md
+
+# Herramientas de build (no forman parte del sitio)
+**/scripts
+**/package.json
+**/package-lock.json
+**/.gitignore
+**/.assetsignore
+**/wrangler.jsonc
+
+# Imágenes originales sin optimizar: el sitio usa las versiones .webp
+**/public/amorah-logo.png
+**/public/fondo-card.png
+**/public/fondo-card1.png
+**/public/fondo-card2.jpg
+**/public/ejemplo-card.jpeg
