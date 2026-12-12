@@ -1,0 +1,12 @@
+# Configuración de despliegue en Netlify.
+# El sitio es estático: se publica dist/, generado por scripts/build.mjs.
+# Las cabeceras de seguridad viven en _headers y el build las copia a dist/.
+
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
